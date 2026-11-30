@@ -14,5 +14,7 @@ validate:
     winget.exe validate --manifest "{{ manifestsPath }}"
 test:
     winget.exe install --verbose --log test.log --manifest "{{ manifestsPath }}"
+remove:
+    winget.exe uninstall --verbose --log test.log --manifest "{{ manifestsPath }}"
 submit:
     wingetcreate.exe submit --prtitle "{{ pr_title }}" --token "{{ gh_token }}" "{{ manifestsPath }}"
