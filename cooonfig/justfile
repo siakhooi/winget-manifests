@@ -5,6 +5,10 @@ PackageName := "Cooonfig"
 packageUrl := "https://github.com/" + Author + "/" + PackageName + "/releases/download/v" + packageVersion + "/" + PackageName + "_" + packageVersion + "_Windows_x86_64.zip"
 
 manifestsPath := "manifests/s/" + Author + "/" + PackageName + "/" + packageVersion
+
+[private]
+default:
+	@just --list
 validate:
     winget.exe validate --manifest "{{ manifestsPath }}"
 
